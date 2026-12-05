@@ -13,14 +13,19 @@
     --black:#10141C; --dark:#171E29; --white:#fff; --gray:#AAB2BF;
     --line:rgba(255,255,255,.13);
   }
-  * { box-sizing:border-box; margin:0; padding:0; } html, body { width:100%; min-height:100%; font-family:"Noto Sans JP",sans-serif; background:var(--black); color:var(--white); line-height:1.8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body {
+    width:100%; min-height:100%;
+    font-family:"Noto Sans JP",sans-serif; background:var(--black); color:var(--white);
+    line-height:1.8;
+  }
   button { font-family:inherit; color:inherit; }
 
   /* HEADER */
   header { width:100%; position:-webkit-sticky; position:sticky; top:0; z-index:9999; background:rgba(16,20,28,.98); border-bottom:1px solid var(--line); }
   .header-inner { width:95%; min-height:76px; margin:auto; padding:18px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; }
   .brand { display:flex; align-items:center; gap:10px; flex-shrink:0; background:none; border:0; cursor:pointer; text-align:left; }
-  .brand-name { font-family:"Barlow Condensed",sans-serif; font-size:29px; font-weight:900; line-height:1; } 
+  .brand-name { font-family:"Barlow Condensed",sans-serif; font-size:29px; font-weight:900; line-height:1; }
   .brand-name span { color:var(--red); }
   .brand-name small { display:block; font-family:"Noto Sans JP",sans-serif; font-size:12px; letter-spacing:.1em; color:var(--gray); margin-top:5px; }
   nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:18px; }
@@ -28,8 +33,17 @@
   nav button:hover { color:var(--yellow); }
   .menu-btn { display:none; background:none; border:0; color:white; font-size:28px; cursor:pointer; line-height:1; }
 
-/* NEWS TICKER（ヘッダー下の流れる速報帯） */ 
-.ticker-bar { width:100%; background:#0B1220; border-bottom:1px solid var(--line); font-size:12px; } .ticker-inner { width:95%; min-height:36px; margin:auto; padding:6px 0; display:flex; align-items:center; gap:12px; } .ticker-badge { background:var(--red); color:var(--white); font-family:"Barlow Condensed",sans-serif; font-size:11px; font-weight:800; letter-spacing:.14em; padding:2px 8px; flex-shrink:0; line-height:1.2; } .ticker-marquee { flex:1; overflow:hidden; white-space:nowrap; } .ticker-track { display:inline-block; white-space:nowrap; padding-left:100%; animation:tickerScroll 20s linear infinite; will-change:transform; } .ticker-marquee:hover .ticker-track { animation-play-state:paused; } .ticker-link { display:inline-block; margin-right:48px; background:none; border:0; color:#E2E7EF; font-size:12px; font-weight:700; cursor:pointer; } .ticker-link:hover { color:var(--yellow); } .ticker-date { color:var(--yellow); font-family:"Barlow Condensed",sans-serif; font-size:13px; margin-right:8px; letter-spacing:.06em; } @keyframes tickerScroll { 0% { transform:translate3d(0, 0, 0); } 100% { transform:translate3d(-100%, 0, 0); } }
+  /* NEWS TICKER */
+  .ticker-bar { width:100%; background:#0B1220; border-bottom:1px solid var(--line); font-size:12px; }
+  .ticker-inner { width:95%; min-height:36px; margin:auto; padding:6px 0; display:flex; align-items:center; gap:12px; }
+  .ticker-badge { background:var(--red); color:var(--white); font-family:"Barlow Condensed",sans-serif; font-size:11px; font-weight:800; letter-spacing:.14em; padding:2px 8px; flex-shrink:0; line-height:1.2; }
+  .ticker-marquee { flex:1; overflow:hidden; white-space:nowrap; }
+  .ticker-track { display:inline-block; white-space:nowrap; padding-left:100%; animation:tickerScroll 20s linear infinite; will-change:transform; }
+  .ticker-marquee:hover .ticker-track { animation-play-state:paused; }
+  .ticker-link { display:inline-block; margin-right:48px; background:none; border:0; color:#E2E7EF; font-size:12px; font-weight:700; cursor:pointer; }
+  .ticker-link:hover { color:var(--yellow); }
+  .ticker-date { color:var(--yellow); font-family:"Barlow Condensed",sans-serif; font-size:13px; margin-right:8px; letter-spacing:.06em; }
+  @keyframes tickerScroll { 0% { transform:translate3d(0, 0, 0); } 100% { transform:translate3d(-100%, 0, 0); } }
 
   /* SCROLL WRAPPER & COMMON */
   #scrollContainer { width:100%; overflow-x:clip; position:relative; }
@@ -50,9 +64,9 @@
   .hero-dots { position:absolute; right:2.5%; bottom:24px; z-index:3; display:flex; gap:8px; }
   .hero-dot { width:28px; height:4px; background:rgba(255,255,255,.35); border:none; cursor:pointer; padding:0; transition:.3s; }
   .hero-dot.active { background:var(--yellow); width:42px; }
-  .hero-copy { max-width:860px; }
+  .hero-copy { max-width:960px; }
   .hero-label { display:inline-block; color:var(--yellow); font-size:13px; font-weight:800; letter-spacing:.18em; margin-bottom:20px; }
-  .hero h1 { font-family:"Barlow Condensed",sans-serif; font-size:clamp(56px,9vw,110px); font-weight:900; line-height:.85; letter-spacing:-.025em; } 
+  .hero h1 { font-family:"Barlow Condensed",sans-serif; font-size:clamp(68px,11vw,140px); font-weight:900; line-height:.85; letter-spacing:-.025em; }
   .hero h1 span { display:block; color:var(--red); }
   .hero-motto { font-size:clamp(17px,2.4vw,24px); font-weight:900; line-height:1.7; margin-top:24px; letter-spacing:.03em; }
 
@@ -208,7 +222,7 @@
     nav.open { display:flex; }
     nav button { font-size:14px; }
     .hero { min-height:460px; padding:30px 0; }
-    .hero h1 { font-size:clamp(48px,13vw,76px); }
+    .hero h1 { font-size:clamp(54px,15.5vw,86px); }
     .hero-motto { font-size:16px; }
     .section { padding:30px 0; }
     .news-grid, .style-content, .schedule-grid, .result-list, .accordion-group.cols-2, .accordion-group.cols-3 { grid-template-columns:1fr; }
@@ -594,7 +608,6 @@
     // モバイルメニュー開閉
     const menuBtn = document.getElementById("menuBtn");
     const nav = document.getElementById("nav");
-    const scrollContainer = document.getElementById("scrollContainer");
 
     menuBtn.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("open");
@@ -651,18 +664,6 @@
         icon.textContent = isOpen ? "−" : "+";
       });
     });
-
-// 速報ティッカーの自動切り替え（4秒ごと）
-    const tickerItems = document.querySelectorAll(".ticker-item");
-    let currentTicker = 0;
-    if (tickerItems.length > 1) {
-      setInterval(() => {
-        tickerItems[currentTicker].style.display = "none";
-        currentTicker = (currentTicker + 1) % tickerItems.length;
-        tickerItems[currentTicker].style.display = "block";
-      }, 4000);
-    }
-
   </script>
 
 </body>
