@@ -8,663 +8,664 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --red:#D92332; --blue:#1769C2; --yellow:#F5D52A; --sax:#80C8DF;
-    --black:#10141C; --dark:#171E29; --white:#fff; --gray:#AAB2BF;
-    --line:rgba(255,255,255,.13);
-  }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  html, body {
-    width:100%; min-height:100%;
-    font-family:"Noto Sans JP",sans-serif; background:var(--black); color:var(--white);
-    line-height:1.8;
-  }
-  button { font-family:inherit; color:inherit; }
+  :root {
+    --red:#D92332; --blue:#1769C2; --yellow:#F5D52A; --sax:#80C8DF;
+    --black:#10141C; --dark:#171E29; --white:#fff; --gray:#AAB2BF;
+    --line:rgba(255,255,255,.13);
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body {
+    width:100%; min-height:100%;
+    font-family:"Noto Sans JP",sans-serif; background:var(--black); color:var(--white);
+    line-height:1.8;
+  }
+  button { font-family:inherit; color:inherit; }
 
-  /* HEADER */
-  header { width:100%; position:-webkit-sticky; position:sticky; top:0; z-index:9999; background:rgba(16,20,28,.98); border-bottom:1px solid var(--line); }
-  .header-inner { width:95%; min-height:76px; margin:auto; padding:18px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; }
-  .brand { display:flex; align-items:center; gap:10px; flex-shrink:0; background:none; border:0; cursor:pointer; text-align:left; }
-  .brand-name { font-family:"Barlow Condensed",sans-serif; font-size:29px; font-weight:900; line-height:1; }
-  .brand-name span { color:var(--red); }
-  .brand-name small { display:block; font-family:"Noto Sans JP",sans-serif; font-size:12px; letter-spacing:.1em; color:var(--gray); margin-top:5px; }
-  nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:18px; }
-  nav button { background:none; border:0; cursor:pointer; font-size:11px; font-weight:800; letter-spacing:.05em; transition:.2s; padding:4px 0; }
-  nav button:hover { color:var(--yellow); }
-  .menu-btn { display:none; background:none; border:0; color:white; font-size:28px; cursor:pointer; line-height:1; }
+  /* HEADER */
+  header { width:100%; position:-webkit-sticky; position:sticky; top:0; z-index:9999; background:rgba(16,20,28,.98); border-bottom:1px solid var(--line); }
+  .header-inner { width:95%; min-height:76px; margin:auto; padding:18px 0; display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .brand { display:flex; align-items:center; gap:10px; flex-shrink:0; background:none; border:0; cursor:pointer; text-align:left; }
+  .brand-name { font-family:"Barlow Condensed",sans-serif; font-size:29px; font-weight:900; line-height:1; }
+  .brand-name span { color:var(--red); }
+  .brand-name small { display:block; font-family:"Noto Sans JP",sans-serif; font-size:12px; letter-spacing:.1em; color:var(--gray); margin-top:5px; }
+  nav { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:18px; }
+  nav button { background:none; border:0; cursor:pointer; font-size:11px; font-weight:800; letter-spacing:.05em; transition:.2s; padding:4px 0; }
+  nav button:hover { color:var(--yellow); }
+  .menu-btn { display:none; background:none; border:0; color:white; font-size:28px; cursor:pointer; line-height:1; }
 
-  /* NEWS TICKER */
-  .ticker-bar { width:100%; background:#0B1220; border-bottom:1px solid var(--line); font-size:12px; }
-  .ticker-inner { width:95%; min-height:36px; margin:auto; padding:6px 0; display:flex; align-items:center; gap:12px; }
-  .ticker-badge { background:var(--red); color:var(--white); font-family:"Barlow Condensed",sans-serif; font-size:11px; font-weight:800; letter-spacing:.14em; padding:2px 8px; flex-shrink:0; line-height:1.2; }
-  .ticker-marquee { flex:1; overflow:hidden; white-space:nowrap; }
-  .ticker-track { display:inline-block; white-space:nowrap; padding-left:100%; animation:tickerScroll 20s linear infinite; will-change:transform; }
-  .ticker-marquee:hover .ticker-track { animation-play-state:paused; }
-  .ticker-link { display:inline-block; margin-right:48px; background:none; border:0; color:#E2E7EF; font-size:12px; font-weight:700; cursor:pointer; }
-  .ticker-link:hover { color:var(--yellow); }
-  .ticker-date { color:var(--yellow); font-family:"Barlow Condensed",sans-serif; font-size:13px; margin-right:8px; letter-spacing:.06em; }
-  @keyframes tickerScroll { 0% { transform:translate3d(0, 0, 0); } 100% { transform:translate3d(-100%, 0, 0); } }
+  /* NEWS TICKER */
+  .ticker-bar { width:100%; background:#0B1220; border-bottom:1px solid var(--line); font-size:12px; }
+  .ticker-inner { width:95%; min-height:36px; margin:auto; padding:6px 0; display:flex; align-items:center; gap:12px; }
+  .ticker-badge { background:var(--red); color:var(--white); font-family:"Barlow Condensed",sans-serif; font-size:11px; font-weight:800; letter-spacing:.14em; padding:2px 8px; flex-shrink:0; line-height:1.2; }
+  .ticker-marquee { flex:1; overflow:hidden; white-space:nowrap; }
+  .ticker-track { display:inline-block; white-space:nowrap; padding-left:100%; animation:tickerScroll 20s linear infinite; will-change:transform; }
+  .ticker-marquee:hover .ticker-track { animation-play-state:paused; }
+  .ticker-link { display:inline-block; margin-right:48px; background:none; border:0; color:#E2E7EF; font-size:12px; font-weight:700; cursor:pointer; }
+  .ticker-link:hover { color:var(--yellow); }
+  .ticker-date { color:var(--yellow); font-family:"Barlow Condensed",sans-serif; font-size:13px; margin-right:8px; letter-spacing:.06em; }
+  @keyframes tickerScroll { 0% { transform:translate3d(0, 0, 0); } 100% { transform:translate3d(-100%, 0, 0); } }
 
-  /* SCROLL WRAPPER & COMMON */
-  #scrollContainer { width:100%; overflow-x:clip; position:relative; }
-  .container { width:95%; margin:auto; }
-  .section { padding:34px 0; }
-  .section-heading { margin-bottom:20px; }
-  .en-title { display:block; color:var(--yellow); font-family:"Barlow Condensed",sans-serif; font-size:17px; font-weight:800; letter-spacing:.2em; }
-  .section-heading h2 { font-size:clamp(34px,5vw,52px); line-height:1.2; font-weight:900; }
-  .section-heading p { color:var(--gray); margin-top:8px; font-size:14px; }
+  /* SCROLL WRAPPER & COMMON */
+  #scrollContainer { width:100%; overflow-x:clip; position:relative; }
+  .container { width:95%; margin:auto; }
+  .section { padding:34px 0; }
+  .section-heading { margin-bottom:20px; }
+  .en-title { display:block; color:var(--yellow); font-family:"Barlow Condensed",sans-serif; font-size:17px; font-weight:800; letter-spacing:.2em; }
+  .section-heading h2 { font-size:clamp(34px,5vw,52px); line-height:1.2; font-weight:900; }
+  .section-heading p { color:var(--gray); margin-top:8px; font-size:14px; }
 
-  /* HERO */
-  .hero { width:100%; min-height:520px; padding:60px 0; position:relative; display:flex; align-items:center; overflow:hidden; background:var(--black); }
-  .hero-slides { position:absolute; inset:0; z-index:0; }
-  .hero-slide { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transform:scale(1.04); transition:opacity 1.4s ease-in-out, transform 6s ease-out; }
-  .hero-slide.active { opacity:1; transform:scale(1); }
-  .hero-overlay { position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,rgba(8,12,19,.95),rgba(8,12,19,.72) 55%,rgba(8,12,19,.3)), linear-gradient(0deg,rgba(8,12,19,.85),transparent 55%); }
-  .hero-content { width:95%; margin:auto; position:relative; z-index:2; }
-  .hero-dots { position:absolute; right:2.5%; bottom:24px; z-index:3; display:flex; gap:8px; }
-  .hero-dot { width:28px; height:4px; background:rgba(255,255,255,.35); border:none; cursor:pointer; padding:0; transition:.3s; }
-  .hero-dot.active { background:var(--yellow); width:42px; }
-  .hero-copy { max-width:960px; }
-  .hero-label { display:inline-block; color:var(--yellow); font-size:13px; font-weight:800; letter-spacing:.18em; margin-bottom:20px; }
-  .hero h1 { font-family:"Barlow Condensed",sans-serif; font-size:clamp(68px,11vw,140px); font-weight:900; line-height:.85; letter-spacing:-.025em; }
-  .hero h1 span { display:block; color:var(--red); }
-  .hero-motto { font-size:clamp(17px,2.4vw,24px); font-weight:900; line-height:1.7; margin-top:24px; letter-spacing:.03em; }
+  /* HERO */
+  .hero { width:100%; min-height:520px; padding:60px 0; position:relative; display:flex; align-items:center; overflow:hidden; background:var(--black); }
+  .hero-slides { position:absolute; inset:0; z-index:0; }
+  .hero-slide { position:absolute; inset:0; background-size:cover; background-position:center; opacity:0; transform:scale(1.04); transition:opacity 1.4s ease-in-out, transform 6s ease-out; }
+  .hero-slide.active { opacity:1; transform:scale(1); }
+  .hero-overlay { position:absolute; inset:0; z-index:1; background:linear-gradient(90deg,rgba(8,12,19,.95),rgba(8,12,19,.72) 55%,rgba(8,12,19,.3)), linear-gradient(0deg,rgba(8,12,19,.85),transparent 55%); }
+  .hero-content { width:95%; margin:auto; position:relative; z-index:2; }
+  .hero-dots { position:absolute; right:2.5%; bottom:24px; z-index:3; display:flex; gap:8px; }
+  .hero-dot { width:28px; height:4px; background:rgba(255,255,255,.35); border:none; cursor:pointer; padding:0; transition:.3s; }
+  .hero-dot.active { background:var(--yellow); width:42px; }
+  .hero-copy { max-width:960px; }
+  .hero-label { display:inline-block; color:var(--yellow); font-size:13px; font-weight:800; letter-spacing:.18em; margin-bottom:20px; }
+  .hero h1 { font-family:"Barlow Condensed",sans-serif; font-size:clamp(68px,11vw,140px); font-weight:900; line-height:.85; letter-spacing:-.025em; }
+  .hero h1 span { display:block; color:var(--red); }
 
-  /* QUICK ACCESS BAR */
-  .quick-nav { width:100%; background:#FFFFFF; border-top:1px solid #D8E0EA; border-bottom:1px solid #D8E0EA; }
-  .quick-grid { width:100%; display:grid; grid-template-columns:repeat(6, 1fr); gap:0; list-style:none; }
-  .quick-btn {
-    width:100%; height:100%; background:#FFFFFF; color:#10141C;
-    border:0; border-right:1px solid #E2E7EE; border-radius:0; padding:11px;
-    text-align:center; cursor:pointer; transition:.2s;
-    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
-    appearance:none; -webkit-appearance:none;
-  }
-  .quick-btn:last-child { border-right:0; }
-  .quick-btn:hover { background:#F0F4FA; }
-  .quick-en { font-family:"Barlow Condensed",sans-serif; font-size:13px; font-weight:800; letter-spacing:.14em; color:var(--blue); line-height:1.1; }
-  .quick-jp { font-size:14px; font-weight:800; color:#10141C; line-height:1.3; }
-  @media (max-width: 760px) {
-    .quick-grid { grid-template-columns:repeat(3, 1fr); }
-    .quick-btn { padding:8px 6px; border-bottom:1px solid #E2E7EE; }
-    .quick-btn:nth-child(3n) { border-right:0; }
-    .quick-btn:nth-child(n+4) { border-bottom:0; }
-  }
+  /* QUICK ACCESS BAR */
+  .quick-nav { width:100%; background:#FFFFFF; border-top:1px solid #D8E0EA; border-bottom:1px solid #D8E0EA; }
+  .quick-grid { width:100%; display:grid; grid-template-columns:repeat(6, 1fr); gap:0; list-style:none; }
+  .quick-btn {
+    width:100%; height:100%; background:#FFFFFF; color:#10141C;
+    border:0; border-right:1px solid #E2E7EE; border-radius:0; padding:11px;
+    text-align:center; cursor:pointer; transition:.2s;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    appearance:none; -webkit-appearance:none;
+  }
+  .quick-btn:last-child { border-right:0; }
+  .quick-btn:hover { background:#F0F4FA; }
+  .quick-en { font-family:"Barlow Condensed",sans-serif; font-size:13px; font-weight:800; letter-spacing:.14em; color:var(--blue); line-height:1.1; }
+  .quick-jp { font-size:14px; font-weight:800; color:#10141C; line-height:1.3; }
+  @media (max-width: 760px) {
+    .quick-grid { grid-template-columns:repeat(3, 1fr); }
+    .quick-btn { padding:8px 6px; border-bottom:1px solid #E2E7EE; }
+    .quick-btn:nth-child(3n) { border-right:0; }
+    .quick-btn:nth-child(n+4) { border-bottom:0; }
+  }
 
-  /* PHILOSOPHY */
-  .message { width:100%; background:#070A10; border-bottom:1px solid var(--line); }
-  .philosophy-lead { max-width:860px; margin-bottom:24px; }
-  .philosophy-lead h3 { font-size:clamp(26px,4.5vw,44px); font-weight:900; line-height:1.3; }
-  .philosophy-lead h3 span { color:var(--yellow); }
-  .philosophy-lead p { color:#c1c8d2; font-size:14px; margin-top:8px; }
+  /* PHILOSOPHY */
+  .message { width:100%; background:#070A10; border-bottom:1px solid var(--line); }
+  .philosophy-lead { max-width:860px; margin-bottom:24px; }
+  .philosophy-lead h3 { font-size:clamp(26px,4.5vw,44px); font-weight:900; line-height:1.3; }
+  .philosophy-lead h3 span { color:var(--yellow); }
+  .philosophy-lead p { color:#c1c8d2; font-size:14px; margin-top:8px; }
 
-  /* NEWS */
-  .news { width:100%; background:#F4F6F9; color:#10141C; }
-  .news .en-title { color:var(--blue); }
-  .news .section-heading p { color:#525C6B; }
-  .news-grid { display:grid; gap:12px; }
-  .news-card { background:#FFFFFF; color:#10141C; border:1px solid #D8E0EA; border-left:4px solid var(--red); padding:14px 18px; transition:.25s; }
-  .news-card:hover { transform:translateY(-3px); }
-  .news-date { font-size:12px; color:#525C6B; line-height:1.2; }
-  .news-category { background:var(--red); color:var(--white); font-weight:900; font-size:10px; padding:2px 6px; margin-left:6px; }
-  .news-card h3 { font-size:17px; color:#10141C; margin:6px 0 4px; line-height:1.3; }
-  .news-card p { font-size:13px; color:#3D4756; line-height:1.5; }
+  /* NEWS */
+  .news { width:100%; background:#F4F6F9; color:#10141C; }
+  .news .en-title { color:var(--blue); }
+  .news .section-heading p { color:#525C6B; }
+  .news-grid { display:grid; gap:12px; }
+  .news-card { background:#FFFFFF; color:#10141C; border:1px solid #D8E0EA; border-left:4px solid var(--red); padding:14px 18px; transition:.25s; }
+  .news-card:hover { transform:translateY(-3px); }
+  .news-date { font-size:12px; color:#525C6B; line-height:1.2; }
+  .news-category { background:var(--red); color:var(--white); font-weight:900; font-size:10px; padding:2px 6px; margin-left:6px; }
+  .news-card h3 { font-size:17px; color:#10141C; margin:6px 0 4px; line-height:1.3; }
+  .news-card p { font-size:13px; color:#3D4756; line-height:1.5; }
 
-  /* TEAM & THREE PRINCIPLES */
-  .team { width:100%; background:linear-gradient(180deg, #102B5C 0%, #0A1B3D 100%); border-top:1px solid rgba(128,200,223,.3); border-bottom:1px solid rgba(128,200,223,.3); }
-  .team .accordion-item { background:#06122B; border-top-color:rgba(128,200,223,.25); border-right-color:rgba(128,200,223,.25); border-bottom-color:rgba(128,200,223,.25); }
-  .team-text { max-width:860px; }
-  .team-text h3 { font-size:clamp(25px,4vw,40px); line-height:1.35; font-weight:900; margin-bottom:12px; }
-  .team-text h3 span { color:var(--yellow); }
-  .team-text p { font-size:14px; color:#c1c8d2; margin-bottom:10px; }
-  .team-text p:last-child { margin-bottom:0; }
-  .three-principles { margin-top:50px; padding-top:35px; border-top:1px solid var(--line); }
-  .principles-heading { margin-bottom:20px; }
-  .principles-heading > span { color:var(--yellow); font-family:"Barlow Condensed",sans-serif; font-weight:800; letter-spacing:.16em; font-size:15px; }
-  .principles-heading h3 { font-size:clamp(22px,3vw,28px); font-weight:900; margin-top:5px; }
-  .principles-heading p { color:var(--gray); font-size:13px; margin-top:5px; }
+  /* TEAM & THREE PRINCIPLES */
+  .team { width:100%; background:linear-gradient(180deg, #102B5C 0%, #0A1B3D 100%); border-top:1px solid rgba(128,200,223,.3); border-bottom:1px solid rgba(128,200,223,.3); }
+  .team .accordion-item { background:#06122B; border-top-color:rgba(128,200,223,.25); border-right-color:rgba(128,200,223,.25); border-bottom-color:rgba(128,200,223,.25); }
+  .team-text { max-width:920px; }
+  .team-text h3 { font-size:clamp(22px,3.6vw,38px); line-height:1.45; font-weight:900; margin-bottom:14px; }
+  .team-text h3 .line { display:block; }
+  .team-text h3 .highlight { color:var(--yellow); }
+  .team-text p { font-size:14px; color:#c1c8d2; margin-bottom:10px; }
+  .team-text p:last-child { margin-bottom:0; }
+  .three-principles { margin-top:50px; padding-top:35px; border-top:1px solid var(--line); }
+  .principles-heading { margin-bottom:20px; }
+  .principles-heading > span { color:var(--yellow); font-family:"Barlow Condensed",sans-serif; font-weight:800; letter-spacing:.16em; font-size:15px; }
+  .principles-heading h3 { font-size:clamp(22px,3vw,28px); font-weight:900; margin-top:5px; }
+  .principles-heading p { color:var(--gray); font-size:13px; margin-top:5px; }
 
-  /* STYLE */
-  .style-section { width:100%; background: radial-gradient(circle at 12% 20%, rgba(217,35,50,.18), transparent 45%), radial-gradient(circle at 88% 80%, rgba(56,161,219,.20), transparent 50%), #090E1A; }
-  .style-section .accordion-item { background:rgba(16,22,34,.92); }
-  .style-content { display:grid; grid-template-columns:1fr; gap:28px; }
-  .style-main { max-width:860px; }
-  .style-main h3 { font-size:clamp(25px,4vw,40px); line-height:1.35; font-weight:900; }
-  .style-main h3 span { color:var(--yellow); }
-  .style-main p { margin-top:12px; color:#c1c8d2; font-size:14px; line-height:1.7; }
+  /* STYLE */
+  .style-section { width:100%; background: radial-gradient(circle at 12% 20%, rgba(217,35,50,.18), transparent 45%), radial-gradient(circle at 88% 80%, rgba(56,161,219,.20), transparent 50%), #090E1A; }
+  .style-section .accordion-item { background:rgba(16,22,34,.92); }
+  .style-content { display:grid; grid-template-columns:1fr; gap:28px; }
+  .style-main { max-width:860px; }
+  .style-main h3 { font-size:clamp(25px,4vw,40px); line-height:1.35; font-weight:900; }
+  .style-main h3 span { color:var(--yellow); }
+  .style-main p { margin-top:12px; color:#c1c8d2; font-size:14px; line-height:1.7; }
 
-  /* RESULTS */
-  .results { width:100%; background:linear-gradient(180deg, #520E18 0%, #2C060C 100%); color:var(--white); border-top:1px solid rgba(217,35,50,.45); border-bottom:1px solid rgba(217,35,50,.35); }
-  .results .en-title { color:var(--yellow); }
-  .results .section-heading p { color:#E8C8CD; }
-  .results .accordion-item { background:#24050A; border:1px solid rgba(255,255,255,.18); border-left:4px solid var(--red); }
-  .results .accordion-item.blue { border-left-color:var(--blue); }
-  .results .accordion-item.yellow { border-left-color:var(--yellow); }
-  .results .accordion-item.sax { border-left-color:var(--sax); }
-  .results .accordion-btn { color:var(--white); }
-  .results .accordion-btn:hover { background:rgba(255,255,255,.04); }
-  .results .accordion-body { padding:16px; background:#1A0307; border-top:1px solid rgba(255,255,255,.14); }
-  .result-meta { font-size:12px; color:#D8B4BA; font-weight:600; margin-left:4px; }
-  .result-list { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
-  .result-row {
-    display:grid; grid-template-columns:1fr auto 1fr; grid-template-rows:auto auto;
-    align-items:center; gap:10px 8px;
-    background:#2A070D; color:var(--white);
-    border:1px solid rgba(255,255,255,.16); border-top:4px solid var(--white); padding:14px 12px;
-  }
-  .result-row > div:nth-child(2) {
-    grid-column:1 / -1; grid-row:1;
-    display:flex; align-items:center; justify-content:space-between; gap:8px;
-    padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,.12);
-  }
-  .result-tournament { color:var(--yellow); font-size:12px; font-weight:800; text-align:left; line-height:1.3; }
-  .result-date { color:#D8B4BA; font-size:11px; text-align:right; line-height:1.3; }
-  .result-team { font-size:13px; font-weight:800; line-height:1.3; color:var(--white); }
-  .result-team:first-child { grid-column:1; grid-row:2; text-align:left; }
-  .result-team:last-child { grid-column:3; grid-row:2; text-align:right; }
-  .score {
-    grid-column:2; grid-row:2;
-    font-family:"Barlow Condensed",sans-serif; font-size:28px; font-weight:900;
-    letter-spacing:.08em; white-space:nowrap; text-align:center; line-height:1; color:var(--white);
-  }
+  /* RESULTS */
+  .results { width:100%; background:linear-gradient(180deg, #520E18 0%, #2C060C 100%); color:var(--white); border-top:1px solid rgba(217,35,50,.45); border-bottom:1px solid rgba(217,35,50,.35); }
+  .results .en-title { color:var(--yellow); }
+  .results .section-heading p { color:#E8C8CD; }
+  .results .accordion-item { background:#24050A; border:1px solid rgba(255,255,255,.18); border-left:4px solid var(--red); }
+  .results .accordion-item.blue { border-left-color:var(--blue); }
+  .results .accordion-item.yellow { border-left-color:var(--yellow); }
+  .results .accordion-item.sax { border-left-color:var(--sax); }
+  .results .accordion-btn { color:var(--white); }
+  .results .accordion-btn:hover { background:rgba(255,255,255,.04); }
+  .results .accordion-body { padding:16px; background:#1A0307; border-top:1px solid rgba(255,255,255,.14); }
+  .result-meta { font-size:12px; color:#D8B4BA; font-weight:600; margin-left:4px; }
+  .result-list { display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; }
+  .result-row {
+    display:grid; grid-template-columns:1fr auto 1fr; grid-template-rows:auto auto;
+    align-items:center; gap:10px 8px;
+    background:#2A070D; color:var(--white);
+    border:1px solid rgba(255,255,255,.16); border-top:4px solid var(--white); padding:14px 12px;
+  }
+  .result-row > div:nth-child(2) {
+    grid-column:1 / -1; grid-row:1;
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,.12);
+  }
+  .result-tournament { color:var(--yellow); font-size:12px; font-weight:800; text-align:left; line-height:1.3; }
+  .result-date { color:#D8B4BA; font-size:11px; text-align:right; line-height:1.3; }
+  .result-team { font-size:13px; font-weight:800; line-height:1.3; color:var(--white); }
+  .result-team:first-child { grid-column:1; grid-row:2; text-align:left; }
+  .result-team:last-child { grid-column:3; grid-row:2; text-align:right; }
+  .score {
+    grid-column:2; grid-row:2;
+    font-family:"Barlow Condensed",sans-serif; font-size:28px; font-weight:900;
+    letter-spacing:.08em; white-space:nowrap; text-align:center; line-height:1; color:var(--white);
+  }
 
-  /* SCHEDULE */
-  .schedule { width:100%; background:#E2E7EE; color:#10141C; border-top:1px solid #C8D1DE; }
-  .schedule .en-title { color:var(--blue); }
-  .schedule .section-heading p { color:#465060; }
-  .schedule-grid { display:grid; gap:12px; }
-  .schedule-card { background:#FFFFFF; color:#10141C; border:1px solid #C8D1DE; border-left:4px solid var(--blue); padding:14px 18px; display:flex; gap:16px; align-items:center; box-shadow:0 2px 6px rgba(16,20,28,.05); }
-  .schedule-card:nth-child(even) { border-left-color:var(--red); }
-  .schedule-day { font-family:"Barlow Condensed",sans-serif; font-size:32px; font-weight:900; color:var(--blue); min-width:72px; line-height:1; }
-  .schedule-card h3 { font-size:17px; color:#10141C; margin-bottom:2px; line-height:1.3; }
-  .schedule-card p { color:#3D4756; font-size:13px; line-height:1.4; }
+  /* SCHEDULE */
+  .schedule { width:100%; background:#E2E7EE; color:#10141C; border-top:1px solid #C8D1DE; }
+  .schedule .en-title { color:var(--blue); }
+  .schedule .section-heading p { color:#465060; }
+  .schedule-grid { display:grid; gap:12px; }
+  .schedule-card { background:#FFFFFF; color:#10141C; border:1px solid #C8D1DE; border-left:4px solid var(--blue); padding:14px 18px; display:flex; gap:16px; align-items:center; box-shadow:0 2px 6px rgba(16,20,28,.05); }
+  .schedule-card:nth-child(even) { border-left-color:var(--red); }
+  .schedule-day { font-family:"Barlow Condensed",sans-serif; font-size:32px; font-weight:900; color:var(--blue); min-width:72px; line-height:1; }
+  .schedule-card h3 { font-size:17px; color:#10141C; margin-bottom:2px; line-height:1.3; }
+  .schedule-card p { color:#3D4756; font-size:13px; line-height:1.4; }
 
-  /* ACCORDION */
-  .accordion-group { width:95%; margin:24px auto 0; display:grid; gap:14px; text-align:left; align-items:start; }
-  .accordion-group.full { width:100%; margin-top:16px; }
-  .accordion-group.cols-2 { grid-template-columns:repeat(2, 1fr); }
-  .accordion-group.cols-3 { grid-template-columns:repeat(3, 1fr); }
-  .accordion-item { background:var(--black); border:1px solid var(--line); border-left:4px solid var(--red); }
-  .accordion-item.blue { border-left-color:var(--blue); }
-  .accordion-item.yellow { border-left-color:var(--yellow); }
-  .accordion-item.sax { border-left-color:var(--sax); }
-  .accordion-btn { width:100%; padding:16px 18px; background:none; border:0; color:var(--white); display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; text-align:left; transition:.2s; }
-  .accordion-btn:hover { background:rgba(255,255,255,.03); }
-  .accordion-title { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-size:18px; font-weight:900; line-height:1.3; }
-  .accordion-en { font-family:"Barlow Condensed",sans-serif; font-size:13px; font-weight:800; letter-spacing:.14em; color:var(--yellow); }
-  .accordion-icon {
-    width:32px; height:32px; border-radius:4px; background:var(--yellow); color:var(--black);
-    display:inline-flex; align-items:center; justify-content:center;
-    font-family:"Barlow Condensed",sans-serif; font-size:24px; font-weight:800; line-height:1;
-    flex-shrink:0; transition:.2s;
-  }
-  .accordion-btn:hover .accordion-icon, .accordion-item.open .accordion-icon { background:var(--white); color:var(--black); }
-  .accordion-body { display:none; padding:14px 18px 16px; border-top:1px solid var(--line); font-size:13px; color:#e2e7ef; line-height:1.7; }
-  .accordion-item.open .accordion-body { display:block; }
-  .accordion-body ul { list-style:none; display:grid; gap:6px; }
-  .accordion-body strong { display:block; color:var(--yellow); font-size:13px; margin-top:4px; }
+  /* ACCORDION */
+  .accordion-group { width:95%; margin:24px auto 0; display:grid; gap:14px; text-align:left; align-items:start; }
+  .accordion-group.full { width:100%; margin-top:16px; }
+  .accordion-group.cols-2 { grid-template-columns:repeat(2, 1fr); }
+  .accordion-group.cols-3 { grid-template-columns:repeat(3, 1fr); }
+  .accordion-item { background:var(--black); border:1px solid var(--line); border-left:4px solid var(--red); }
+  .accordion-item.blue { border-left-color:var(--blue); }
+  .accordion-item.yellow { border-left-color:var(--yellow); }
+  .accordion-item.sax { border-left-color:var(--sax); }
+  .accordion-btn { width:100%; padding:16px 18px; background:none; border:0; color:var(--white); display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; text-align:left; transition:.2s; }
+  .accordion-btn:hover { background:rgba(255,255,255,.03); }
+  .accordion-title { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-size:18px; font-weight:900; line-height:1.3; }
+  .accordion-en { font-family:"Barlow Condensed",sans-serif; font-size:13px; font-weight:800; letter-spacing:.14em; color:var(--yellow); }
+  .accordion-icon {
+    width:32px; height:32px; border-radius:4px; background:var(--yellow); color:var(--black);
+    display:inline-flex; align-items:center; justify-content:center;
+    font-family:"Barlow Condensed",sans-serif; font-size:24px; font-weight:800; line-height:1;
+    flex-shrink:0; transition:.2s;
+  }
+  .accordion-btn:hover .accordion-icon, .accordion-item.open .accordion-icon { background:var(--white); color:var(--black); }
+  .accordion-body { display:none; padding:14px 18px 16px; border-top:1px solid var(--line); font-size:13px; color:#e2e7ef; line-height:1.7; }
+  .accordion-item.open .accordion-body { display:block; }
+  .accordion-body ul { list-style:none; display:grid; gap:6px; }
+  .accordion-body strong { display:block; color:var(--yellow); font-size:13px; margin-top:4px; }
 
-  /* FOOTER & MOBILE */
-  footer { width:100%; background:#090c12; border-top:1px solid var(--line); }
-  .copyright {
-    padding:24px 0 calc(28px + env(safe-area-inset-bottom));
-    text-align:center;
-    font-size:11px;
-    letter-spacing:.08em;
-    color:#77808d;
-  }
+  /* FOOTER & MOBILE */
+  footer { width:100%; background:#090c12; border-top:1px solid var(--line); }
+  .copyright {
+    padding:24px 0 calc(28px + env(safe-area-inset-bottom));
+    text-align:center;
+    font-size:11px;
+    letter-spacing:.08em;
+    color:#77808d;
+  }
 
-  @media (max-width: 760px) {
-    .header-inner { min-height:66px; padding:14px 0; }
-    .brand-name { font-size:25px; }
-    .menu-btn { display:block; }
-    nav { display:none; position:absolute; top:100%; left:0; width:100%; padding:24px 5%; background:#10141c; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:14px; }
-    nav.open { display:flex; }
-    nav button { font-size:14px; }
-    .hero { min-height:460px; padding:30px 0; }
-    .hero h1 { font-size:clamp(64px,19vw,108px); }
-    .hero-motto { font-size:16px; }
-    .section { padding:30px 0; }
-    .news-grid, .style-content, .schedule-grid, .result-list, .accordion-group.cols-2, .accordion-group.cols-3 { grid-template-columns:1fr; }
-    .result-row { padding:16px 12px; gap:6px; }
-    .result-team { font-size:15px; }
-    .score { font-size:32px; }
-  }
+  @media (max-width: 760px) {
+    .header-inner { min-height:66px; padding:14px 0; }
+    .brand-name { font-size:25px; }
+    .menu-btn { display:block; }
+    nav { display:none; position:absolute; top:100%; left:0; width:100%; padding:24px 5%; background:#10141c; border-bottom:1px solid var(--line); flex-direction:column; align-items:flex-start; gap:14px; }
+    nav.open { display:flex; }
+    nav button { font-size:14px; }
+    .hero { min-height:460px; padding:30px 0; }
+    .hero h1 { font-size:clamp(64px,19vw,108px); }
+    .section { padding:30px 0; }
+    .news-grid, .style-content, .schedule-grid, .result-list, .accordion-group.cols-2, .accordion-group.cols-3 { grid-template-columns:1fr; }
+    .result-row { padding:16px 12px; gap:6px; }
+    .result-team { font-size:15px; }
+    .score { font-size:32px; }
+  }
 </style>
 </head>
 <body>
 
-  <header>
-    <div class="header-inner">
-      <button type="button" class="brand" data-target="top">
-        <span class="brand-name">MISAKI<span> FC</span><small>三浦市立三崎中学校サッカー部</small></span>
-      </button>
-      <button type="button" class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">☰</button>
-      <nav id="nav">
-        <button type="button" data-target="philosophy">PHILOSOPHY</button>
-        <button type="button" data-target="news">NEWS</button>
-        <button type="button" data-target="team">TEAM</button>
-        <button type="button" data-target="style">OUR STYLE</button>
-        <button type="button" data-target="results">RESULT</button>
-        <button type="button" data-target="schedule">SCHEDULE</button>
-      </nav>
-    </div>
-  </header>
+  <header>
+    <div class="header-inner">
+      <button type="button" class="brand" data-target="top">
+        <span class="brand-name">MISAKI<span> FC</span><small>三浦市立三崎中学校サッカー部</small></span>
+      </button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="メニューを開く" aria-expanded="false">☰</button>
+      <nav id="nav">
+        <button type="button" data-target="philosophy">PHILOSOPHY</button>
+        <button type="button" data-target="news">NEWS</button>
+        <button type="button" data-target="team">TEAM</button>
+        <button type="button" data-target="style">OUR STYLE</button>
+        <button type="button" data-target="results">RESULT</button>
+        <button type="button" data-target="schedule">SCHEDULE</button>
+      </nav>
+    </div>
+  </header>
 
-  <div id="scrollContainer">
-    <div class="ticker-bar" id="top">
-      <div class="ticker-inner">
-        <span class="ticker-badge">PICK UP</span>
-        <div class="ticker-marquee">
-          <div class="ticker-track">
-            <button type="button" class="ticker-link" data-target="news">
-              <span class="ticker-date">2026.12.6</span>ホームページを更新しました（12/19予定を掲載）
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
+  <div id="scrollContainer">
+    <div class="ticker-bar" id="top">
+      <div class="ticker-inner">
+        <span class="ticker-badge">PICK UP</span>
+        <div class="ticker-marquee">
+          <div class="ticker-track">
+            <button type="button" class="ticker-link" data-target="schedule">
+              <span class="ticker-date">2026.12.6</span>ホームページを更新しました（12/19予定を掲載）
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <main>
+    <main>
 
-      <!-- HERO -->
-      <section class="hero">
-        <div class="hero-slides" id="heroSlides">
-          <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=85')"></div>
-          <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=2000&q=85')"></div>
-          <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1522778526097-ce0a22ceb253?auto=format&fit=crop&w=2000&q=85')"></div>
-          <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=2000&q=85')"></div>
-        </div>
-        <div class="hero-overlay"></div>
-        <div class="hero-content">
-          <div class="hero-copy">
-            <div class="hero-label">MIURA CITY, KANAGAWA</div>
-            <h1>MISAKI<span>FOOTBALL</span>CLUB</h1>
-            <div class="hero-motto">進化し続ける皆咲（みさき）の集団を目指そう</div>
-          </div>
-        </div>
-        <div class="hero-dots" id="heroDots" aria-label="スライド切り替え">
-          <button type="button" class="hero-dot active" aria-label="スライド1"></button>
-          <button type="button" class="hero-dot" aria-label="スライド2"></button>
-          <button type="button" class="hero-dot" aria-label="スライド3"></button>
-          <button type="button" class="hero-dot" aria-label="スライド4"></button>
-        </div>
-      </section>
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-slides" id="heroSlides">
+          <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=2000&q=85')"></div>
+          <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=2000&q=85')"></div>
+          <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1522778526097-ce0a22ceb253?auto=format&fit=crop&w=2000&q=85')"></div>
+          <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=2000&q=85')"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <div class="hero-copy">
+            <div class="hero-label">MIURA CITY, KANAGAWA</div>
+            <h1>MISAKI<span>FOOTBALL</span>CLUB</h1>
+          </div>
+        </div>
+        <div class="hero-dots" id="heroDots" aria-label="スライド切り替え">
+          <button type="button" class="hero-dot active" aria-label="スライド1"></button>
+          <button type="button" class="hero-dot" aria-label="スライド2"></button>
+          <button type="button" class="hero-dot" aria-label="スライド3"></button>
+          <button type="button" class="hero-dot" aria-label="スライド4"></button>
+        </div>
+      </section>
 
-      <!-- QUICK ACCESS -->
-      <div class="quick-nav">
-        <div class="quick-grid">
-          <button type="button" class="quick-btn" data-target="philosophy"><span class="quick-en">PHILOSOPHY</span><span class="quick-jp">理念</span></button>
-          <button type="button" class="quick-btn" data-target="news"><span class="quick-en">NEWS</span><span class="quick-jp">お知らせ</span></button>
-          <button type="button" class="quick-btn" data-target="team"><span class="quick-en">TEAM</span><span class="quick-jp">目指す姿</span></button>
-          <button type="button" class="quick-btn" data-target="style"><span class="quick-en">OUR STYLE</span><span class="quick-jp">目指すサッカー</span></button>
-          <button type="button" class="quick-btn" data-target="results"><span class="quick-en">RESULT</span><span class="quick-jp">試合結果</span></button>
-          <button type="button" class="quick-btn" data-target="schedule"><span class="quick-en">SCHEDULE</span><span class="quick-jp">今後の予定</span></button>
-        </div>
-      </div>
+      <!-- QUICK ACCESS -->
+      <div class="quick-nav">
+        <div class="quick-grid">
+          <button type="button" class="quick-btn" data-target="philosophy"><span class="quick-en">PHILOSOPHY</span><span class="quick-jp">理念</span></button>
+          <button type="button" class="quick-btn" data-target="news"><span class="quick-en">NEWS</span><span class="quick-jp">お知らせ</span></button>
+          <button type="button" class="quick-btn" data-target="team"><span class="quick-en">TEAM</span><span class="quick-jp">目指す姿</span></button>
+          <button type="button" class="quick-btn" data-target="style"><span class="quick-en">OUR STYLE</span><span class="quick-jp">目指すサッカー</span></button>
+          <button type="button" class="quick-btn" data-target="results"><span class="quick-en">RESULT</span><span class="quick-jp">試合結果</span></button>
+          <button type="button" class="quick-btn" data-target="schedule"><span class="quick-en">SCHEDULE</span><span class="quick-jp">今後の予定</span></button>
+        </div>
+      </div>
 
-      <!-- PHILOSOPHY -->
-      <section class="section message" id="philosophy">
-        <div class="container">
-          <div class="section-heading">
-            <span class="en-title">OUR PHILOSOPHY</span>
-            <h2>PHILOSOPHY</h2>
-            <p>大事にしていくこと・願い</p>
-          </div>
-          <div class="philosophy-lead">
-            <h3>サッカーを通して<span>人として成長する</span></h3>
-            <p>ピッチ内でも、ピッチ外でも輝ける選手になろう</p>
-          </div>
+      <!-- PHILOSOPHY -->
+      <section class="section message" id="philosophy">
+        <div class="container">
+          <div class="section-heading">
+            <span class="en-title">OUR PHILOSOPHY</span>
+            <h2>PHILOSOPHY</h2>
+            <p>大事にしていくこと・願い</p>
+          </div>
+          <div class="philosophy-lead">
+            <h3>サッカーを通して<span>人として成長する</span></h3>
+            <p>ピッチ内でも、ピッチ外でも輝ける選手になろう</p>
+          </div>
 
-          <div class="accordion-group full cols-2">
-            <div class="accordion-item">
-              <button type="button" class="accordion-btn" aria-expanded="false">
-                <span class="accordion-title"><span class="accordion-en">ON THE PITCH</span>ピッチ内</span>
-                <span class="accordion-icon">+</span>
-              </button>
-              <div class="accordion-body">
-                <ul>
-                  <li>○ 味方、相手をリスペクトできる選手</li>
-                  <li>○ クレバーな選手</li>
-                  <li>○ 観て、判断できるクリエィティブな選手</li>
-                  <li>○ 闘う姿勢、勝利への闘志を持てる選手</li>
-                  <li>○ 向上心、プライドを持ってプレーできる選手</li>
-                </ul>
-              </div>
-            </div>
+          <div class="accordion-group full cols-2">
+            <div class="accordion-item">
+              <button type="button" class="accordion-btn" aria-expanded="false">
+                <span class="accordion-title"><span class="accordion-en">ON THE PITCH</span>ピッチ内</span>
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <ul>
+                  <li>○ 味方、相手をリスペクトできる選手</li>
+                  <li>○ クレバーな選手</li>
+                  <li>○ 観て、判断できるクリエィティブな選手</li>
+                  <li>○ 闘う姿勢、勝利への闘志を持てる選手</li>
+                  <li>○ 向上心、プライドを持ってプレーできる選手</li>
+                </ul>
+              </div>
+            </div>
 
-            <div class="accordion-item blue">
-              <button type="button" class="accordion-btn" aria-expanded="false">
-                <span class="accordion-title"><span class="accordion-en">OFF THE PITCH</span>ピッチ外</span>
-                <span class="accordion-icon">+</span>
-              </button>
-              <div class="accordion-body">
-                <ul>
-                  <li>○ 物、道具を大事にできる</li>
-                  <li>○ ルールや規律を守り、礼儀を大事にする</li>
-                  <li>○ あいさつができる</li>
-                  <li>○ サッカー選手として何をすべきかいつも考える</li>
-                  <li>○ 何事にも積極的に！そして、前向きに！</li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            <div class="accordion-item blue">
+              <button type="button" class="accordion-btn" aria-expanded="false">
+                <span class="accordion-title"><span class="accordion-en">OFF THE PITCH</span>ピッチ外</span>
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <ul>
+                  <li>○ 物、道具を大事にできる</li>
+                  <li>○ ルールや規律を守り、礼儀を大事にする</li>
+                  <li>○ あいさつができる</li>
+                  <li>○ サッカー選手として何をすべきかいつも考える</li>
+                  <li>○ 何事にも積極的に！そして、前向きに！</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <!-- NEWS -->
-      <section class="section news" id="news">
-        <div class="container">
-          <div class="section-heading">
-            <span class="en-title">INFORMATION</span>
-            <h2>NEWS</h2>
-            <p>最新情報</p>
-          </div>
-          <div class="news-grid">
-            <article class="news-card">
-              <div class="news-date">2026.12.6<span class="news-category">UPDATE</span></div>
-              <h3>お知らせ</h3>
-              <p>ホームページを更新しました</p>
-            </article>
-          </div>
-        </div>
-      </section>
+      <!-- NEWS -->
+      <section class="section news" id="news">
+        <div class="container">
+          <div class="section-heading">
+            <span class="en-title">INFORMATION</span>
+            <h2>NEWS</h2>
+            <p>最新情報</p>
+          </div>
+          <div class="news-grid">
+            <article class="news-card">
+              <div class="news-date">2026.12.6<span class="news-category">UPDATE</span></div>
+              <h3>お知らせ</h3>
+              <p>ホームページを更新しました</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
-      <!-- TEAM -->
-      <section class="section team" id="team">
-        <div class="container">
-          <div class="section-heading">
-            <span class="en-title">OUR TEAM</span>
-            <h2>TEAM</h2>
-            <p>目指しているチーム像や選手像</p>
-          </div>
-          <div class="team-text">
-            <h3><span>愛されるチーム</span>応援される選手になろう</h3>
-            <p>サッカーの技術だけでなく、人としても成長し続ける愛されるチーム、そして、周囲の人から応援してもらえる選手を目指そう</p>
-          </div>
+      <!-- TEAM -->
+      <section class="section team" id="team">
+        <div class="container">
+          <div class="section-heading">
+            <span class="en-title">OUR TEAM</span>
+            <h2>TEAM</h2>
+            <p>目指しているチーム像や選手像</p>
+          </div>
+          <div class="team-text">
+            <h3>
+              <span class="line">進化し続ける皆咲（みさき）の集団を目指し</span>
+              <span class="line highlight">愛されるチーム応援される選手になろう</span>
+            </h3>
+            <p>サッカーの技術だけでなく、人としても成長し続ける愛されるチーム、そして、周囲の人から応援してもらえる選手を目指そう</p>
+          </div>
 
-          <div class="three-principles" id="principles">
-            <div class="principles-heading">
-              <span>OUR THREE PRINCIPLES</span>
-              <h3>サッカー部の３つの心得</h3>
-              <p>サッカー選手である前に、一人の人間として大切にすること</p>
-            </div>
+          <div class="three-principles" id="principles">
+            <div class="principles-heading">
+              <span>OUR THREE PRINCIPLES</span>
+              <h3>サッカー部の３つの心得</h3>
+              <p>サッカー選手である前に、一人の人間として大切にすること</p>
+            </div>
 
-            <div class="accordion-group full cols-3">
-              <div class="accordion-item">
-                <button type="button" class="accordion-btn" aria-expanded="false">
-                  <span class="accordion-title">挨拶<span class="accordion-en">GREETING</span></span>
-                  <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-body">
-                  <p>誰にでも元気よく挨拶しよう。</p>
-                  <strong>挨拶がコミュニケーションの第一歩</strong>
-                </div>
-              </div>
+            <div class="accordion-group full cols-3">
+              <div class="accordion-item">
+                <button type="button" class="accordion-btn" aria-expanded="false">
+                  <span class="accordion-title">挨拶<span class="accordion-en">GREETING</span></span>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                  <p>誰にでも元気よく挨拶しよう。</p>
+                  <strong>挨拶がコミュニケーションの第一歩</strong>
+                </div>
+              </div>
 
-              <div class="accordion-item blue">
-                <button type="button" class="accordion-btn" aria-expanded="false">
-                  <span class="accordion-title">謙虚<span class="accordion-en">RESPECT</span></span>
-                  <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-body">
-                  <p>常に謙虚な気持ちを持とう。</p>
-                  <strong>味方や相手を称える・リスペクト</strong>
-                </div>
-              </div>
+              <div class="accordion-item blue">
+                <button type="button" class="accordion-btn" aria-expanded="false">
+                  <span class="accordion-title">謙虚<span class="accordion-en">RESPECT</span></span>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                  <p>常に謙虚な気持ちを持とう。</p>
+                  <strong>味方や相手を称える・リスペクト</strong>
+                </div>
+              </div>
 
-              <div class="accordion-item yellow">
-                <button type="button" class="accordion-btn" aria-expanded="false">
-                  <span class="accordion-title">心火<span class="accordion-en">HEART FIRE</span></span>
-                  <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-body">
-                  <p>円陣でエンジンを入れて進化していこう。</p>
-                  <strong>心に火を灯してプレー</strong>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+              <div class="accordion-item yellow">
+                <button type="button" class="accordion-btn" aria-expanded="false">
+                  <span class="accordion-title">心火<span class="accordion-en">HEART FIRE</span></span>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body">
+                  <p>円陣でエンジンを入れて進化していこう。</p>
+                  <strong>心に火を灯してプレー</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <!-- OUR STYLE -->
-      <section class="section style-section" id="style">
-        <div class="container">
-          <div class="section-heading">
-            <span class="en-title">OUR FOOTBALL</span>
-            <h2>OUR STYLE</h2>
-            <p>目指したい・追い求めたいサッカー</p>
-          </div>
-          <div class="style-content">
-            <div class="style-main">
-              <h3>テクニックを<span>徹底的に追求する</span></h3>
-              <p>テクニック（判断・技術）を磨き、一つひとつのプレーにこだわり、サッカーを楽しみ勝利を目指そう</p>
-            </div>
+      <!-- OUR STYLE -->
+      <section class="section style-section" id="style">
+        <div class="container">
+          <div class="section-heading">
+            <span class="en-title">OUR FOOTBALL</span>
+            <h2>OUR STYLE</h2>
+            <p>目指したい・追い求めたいサッカー</p>
+          </div>
+          <div class="style-content">
+            <div class="style-main">
+              <h3>テクニックを<span>徹底的に追求する</span></h3>
+              <p>テクニック（判断・技術）を磨き、一つひとつのプレーにこだわり、サッカーを楽しみ勝利を目指そう</p>
+            </div>
 
-            <div class="accordion-group full cols-2" style="margin-top:0">
-              <div class="accordion-item">
-                <button type="button" class="accordion-btn" aria-expanded="false">
-                  <span class="accordion-title">止める<span class="accordion-en">CONTROL</span></span>
-                  <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-body"><p>思い通りの場所にボールを置く</p></div>
-              </div>
+            <div class="accordion-group full cols-2" style="margin-top:0">
+              <div class="accordion-item">
+                <button type="button" class="accordion-btn" aria-expanded="false">
+                  <span class="accordion-title">止める<span class="accordion-en">CONTROL</span></span>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body"><p>思い通りの場所にボールを置く</p></div>
+              </div>
 
-              <div class="accordion-item blue">
-                <button type="button" class="accordion-btn" aria-expanded="false">
-                  <span class="accordion-title">蹴る<span class="accordion-en">KICK / PASS</span></span>
-                  <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-body"><p>正確に、強く、意図をもって蹴る</p></div>
-              </div>
+              <div class="accordion-item blue">
+                <button type="button" class="accordion-btn" aria-expanded="false">
+                  <span class="accordion-title">蹴る<span class="accordion-en">KICK / PASS</span></span>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body"><p>正確に、強く、意図をもって蹴る</p></div>
+              </div>
 
-              <div class="accordion-item yellow">
-                <button type="button" class="accordion-btn" aria-expanded="false">
-                  <span class="accordion-title">運ぶ<span class="accordion-en">DRIBBLE</span></span>
-                  <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-body"><p>ボールを自在にコントロールする</p></div>
-              </div>
+              <div class="accordion-item yellow">
+                <button type="button" class="accordion-btn" aria-expanded="false">
+                  <span class="accordion-title">運ぶ<span class="accordion-en">DRIBBLE</span></span>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body"><p>ボールを自在にコントロールする</p></div>
+              </div>
 
-              <div class="accordion-item sax">
-                <button type="button" class="accordion-btn" aria-expanded="false">
-                  <span class="accordion-title">観る・判断する<span class="accordion-en">VISION &amp; DECISION</span></span>
-                  <span class="accordion-icon">+</span>
-                </button>
-                <div class="accordion-body"><p>状況を観て、最適なプレーを選ぶ</p></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+              <div class="accordion-item sax">
+                <button type="button" class="accordion-btn" aria-expanded="false">
+                  <span class="accordion-title">観る・判断する<span class="accordion-en">VISION &amp; DECISION</span></span>
+                  <span class="accordion-icon">+</span>
+                </button>
+                <div class="accordion-body"><p>状況を観て、最適なプレーを選ぶ</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <!-- RESULT -->
-      <section class="section results" id="results">
-        <div class="container">
-          <div class="section-heading">
-            <span class="en-title">MATCH RESULTS</span>
-            <h2>RESULT</h2>
-            <p>大会ごとの試合結果</p>
-          </div>
+      <!-- RESULT -->
+      <section class="section results" id="results">
+        <div class="container">
+          <div class="section-heading">
+            <span class="en-title">MATCH RESULTS</span>
+            <h2>RESULT</h2>
+            <p>大会ごとの試合結果</p>
+          </div>
 
-          <div class="accordion-group full" style="margin-top:0">
-            <!-- 大会1：県中学生リーグ -->
-            <div class="accordion-item blue">
-              <button type="button" class="accordion-btn" aria-expanded="false">
-                <span class="accordion-title">
-                  県中学生リーグ
-                  <span class="result-meta">2027.1 - 5（全◯試合）</span>
-                </span>
-                <span class="accordion-icon">+</span>
-              </button>
-              <div class="accordion-body">
-                <div class="result-list">
-                  <div class="result-row">
-                    <div class="result-team">三崎</div>
-                    <div>
-                      <div class="result-tournament">リーグ戦 第1節</div>
-                      <div class="result-date">202x.xx.xx</div>
-                    </div>
-                    <div class="score">x - x</div>
-                    <div class="result-team">xxxxxx</div>
-                  </div>
-                  <div class="result-row">
-                    <div class="result-team">三崎</div>
-                    <div>
-                      <div class="result-tournament">リーグ戦 第2節</div>
-                      <div class="result-date">202x.xx.xx</div>
-                    </div>
-                    <div class="score">x - x</div>
-                    <div class="result-team">xxxxxx</div>
-                  </div>
-                  <div class="result-row">
-                    <div class="result-team">三崎</div>
-                    <div>
-                      <div class="result-tournament">リーグ戦 第3節</div>
-                      <div class="result-date">202x.xx.xx</div>
-                    </div>
-                    <div class="score">x - x</div>
-                    <div class="result-team">xxxxxx</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+          <div class="accordion-group full" style="margin-top:0">
+            <!-- 大会1：県中学生リーグ -->
+            <div class="accordion-item blue">
+              <button type="button" class="accordion-btn" aria-expanded="false">
+                <span class="accordion-title">
+                  県中学生リーグ
+                  <span class="result-meta">2027.1 - 5（全◯試合）</span>
+                </span>
+                <span class="accordion-icon">+</span>
+              </button>
+              <div class="accordion-body">
+                <div class="result-list">
+                  <div class="result-row">
+                    <div class="result-team">三崎</div>
+                    <div>
+                      <div class="result-tournament">リーグ戦 第1節</div>
+                      <div class="result-date">202x.xx.xx</div>
+                    </div>
+                    <div class="score">x - x</div>
+                    <div class="result-team">xxxxxx</div>
+                  </div>
+                  <div class="result-row">
+                    <div class="result-team">三崎</div>
+                    <div>
+                      <div class="result-tournament">リーグ戦 第2節</div>
+                      <div class="result-date">202x.xx.xx</div>
+                    </div>
+                    <div class="score">x - x</div>
+                    <div class="result-team">xxxxxx</div>
+                  </div>
+                  <div class="result-row">
+                    <div class="result-team">三崎</div>
+                    <div>
+                      <div class="result-tournament">リーグ戦 第3節</div>
+                      <div class="result-date">202x.xx.xx</div>
+                    </div>
+                    <div class="score">x - x</div>
+                    <div class="result-team">xxxxxx</div>
+                  </div>
+                </div>
+              </div>
+            </div>
 
-            <!-- 大会2：県新人戦横須賀ブロック予選リーグ -->
-            <div class="accordion-item open">
-              <button type="button" class="accordion-btn" aria-expanded="true">
-                <span class="accordion-title">
-                  県新人戦横須賀ブロック予選リーグ
-                  <span class="result-meta">2026.10 - 11（全3試合）</span>
-                </span>
-                <span class="accordion-icon">−</span>
-              </button>
-              <div class="accordion-body">
-                <div class="result-list">
-                  <div class="result-row">
-                    <div class="result-team">三崎</div>
-                    <div>
-                      <div class="result-tournament">予選リーグ 第1節</div>
-                      <div class="result-date">2026.10.31</div>
-                    </div>
-                    <div class="score">4 - 0</div>
-                    <div class="result-team">池上・衣笠・公郷</div>
-                  </div>
-                  <div class="result-row">
-                    <div class="result-team">三崎</div>
-                    <div>
-                      <div class="result-tournament">予選リーグ 第2節</div>
-                      <div class="result-date">2026.11.7</div>
-                    </div>
-                    <div class="score">1 - 4</div>
-                    <div class="result-team">久木</div>
-                  </div>
-                  <div class="result-row">
-                    <div class="result-team">三崎</div>
-                    <div>
-                      <div class="result-tournament">予選リーグ 第3節</div>
-                      <div class="result-date">2026.11.14</div>
-                    </div>
-                    <div class="score">1 - 2</div>
-                    <div class="result-team">追浜・田浦</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+            <!-- 大会2：県新人戦横須賀ブロック予選リーグ -->
+            <div class="accordion-item open">
+              <button type="button" class="accordion-btn" aria-expanded="true">
+                <span class="accordion-title">
+                  県新人戦横須賀ブロック予選リーグ
+                  <span class="result-meta">2026.10 - 11（全3試合）</span>
+                </span>
+                <span class="accordion-icon">−</span>
+              </button>
+              <div class="accordion-body">
+                <div class="result-list">
+                  <div class="result-row">
+                    <div class="result-team">三崎</div>
+                    <div>
+                      <div class="result-tournament">予選リーグ 第1節</div>
+                      <div class="result-date">2026.10.31</div>
+                    </div>
+                    <div class="score">4 - 0</div>
+                    <div class="result-team">池上・衣笠・公郷</div>
+                  </div>
+                  <div class="result-row">
+                    <div class="result-team">三崎</div>
+                    <div>
+                      <div class="result-tournament">予選リーグ 第2節</div>
+                      <div class="result-date">2026.11.7</div>
+                    </div>
+                    <div class="score">1 - 4</div>
+                    <div class="result-team">久木</div>
+                  </div>
+                  <div class="result-row">
+                    <div class="result-team">三崎</div>
+                    <div>
+                      <div class="result-tournament">予選リーグ 第3節</div>
+                      <div class="result-date">2026.11.14</div>
+                    </div>
+                    <div class="score">1 - 2</div>
+                    <div class="result-team">追浜・田浦</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <!-- SCHEDULE -->
-      <section class="section schedule" id="schedule" style="padding-bottom:60px">
-        <div class="container">
-          <div class="section-heading">
-            <span class="en-title">UPCOMING EVENTS</span>
-            <h2>SCHEDULE</h2>
-            <p>今後の予定</p>
-          </div>
-          <div class="schedule-grid">
-            <div class="schedule-card">
-              <div class="schedule-day">12/12 Sat</div>
-              <div><h3>練習試合</h3><p>会場：潮風スポーツ公園</p></div>
-            </div>
-            <div class="schedule-card">
-              <div class="schedule-day">12/19 Sat</div>
-              <div><h3>YSSP</h3><p>会場：三崎中学校</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <!-- SCHEDULE -->
+      <section class="section schedule" id="schedule" style="padding-bottom:60px">
+        <div class="container">
+          <div class="section-heading">
+            <span class="en-title">UPCOMING EVENTS</span>
+            <h2>SCHEDULE</h2>
+            <p>今後の予定</p>
+          </div>
+          <div class="schedule-grid">
+            <div class="schedule-card">
+              <div class="schedule-day">12/12 Sat</div>
+              <div><h3>練習試合</h3><p>会場：潮風スポーツ公園</p></div>
+            </div>
+            <div class="schedule-card">
+              <div class="schedule-day">12/19 Sat</div>
+              <div><h3>YSSP</h3><p>会場：三崎中学校グラウンド</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-    </main>
+    </main>
 
-    <footer>
-      <div class="copyright">© MISAKI FOOTBALL CLUB. ALL RIGHTS RESERVED.</div>
-    </footer>
-  </div>
+    <footer>
+      <div class="copyright">© MISAKI FOOTBALL CLUB. ALL RIGHTS RESERVED.</div>
+    </footer>
+  </div>
 
-  <script>
-    // モバイルメニュー開閉
-    const menuBtn = document.getElementById("menuBtn");
-    const nav = document.getElementById("nav");
+  <script>
+    // モバイルメニュー開閉
+    const menuBtn = document.getElementById("menuBtn");
+    const nav = document.getElementById("nav");
 
-    menuBtn.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", isOpen);
-      menuBtn.textContent = isOpen ? "×" : "☰";
-    });
+    menuBtn.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", isOpen);
+      menuBtn.textContent = isOpen ? "×" : "☰";
+    });
 
-    // スムーズスクロール
-    document.querySelectorAll("[data-target]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const targetId = btn.getAttribute("data-target");
-        const target = document.getElementById(targetId);
-        if (target) {
-          nav.classList.remove("open");
-          menuBtn.setAttribute("aria-expanded", "false");
-          menuBtn.textContent = "☰";
-          const headerHeight = document.querySelector("header").offsetHeight;
-          const top = targetId === "top" ? 0 : target.getBoundingClientRect().top + window.scrollY - headerHeight;
-          window.scrollTo({ top: top, behavior: "smooth" });
-        }
-      });
-    });
+    // スムーズスクロール
+    document.querySelectorAll("[data-target]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.getAttribute("data-target");
+        const target = document.getElementById(targetId);
+        if (target) {
+          nav.classList.remove("open");
+          menuBtn.setAttribute("aria-expanded", "false");
+          menuBtn.textContent = "☰";
+          const headerHeight = document.querySelector("header").offsetHeight;
+          const top = targetId === "top" ? 0 : target.getBoundingClientRect().top + window.scrollY - headerHeight;
+          window.scrollTo({ top: top, behavior: "smooth" });
+        }
+      });
+    });
 
-    // ヒーロースライドショー
-    const slides = document.querySelectorAll(".hero-slide");
-    const dots = document.querySelectorAll(".hero-dot");
-    let currentSlide = 0, slideTimer;
+    // ヒーロースライドショー
+    const slides = document.querySelectorAll(".hero-slide");
+    const dots = document.querySelectorAll(".hero-dot");
+    let currentSlide = 0, slideTimer;
 
-    function goToSlide(index) {
-      slides[currentSlide].classList.remove("active");
-      dots[currentSlide].classList.remove("active");
-      currentSlide = (index + slides.length) % slides.length;
-      slides[currentSlide].classList.add("active");
-      dots[currentSlide].classList.add("active");
-    }
+    function goToSlide(index) {
+      slides[currentSlide].classList.remove("active");
+      dots[currentSlide].classList.remove("active");
+      currentSlide = (index + slides.length) % slides.length;
+      slides[currentSlide].classList.add("active");
+      dots[currentSlide].classList.add("active");
+    }
 
-    function startSlideTimer() {
-      clearInterval(slideTimer);
-      slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
-    }
+    function startSlideTimer() {
+      clearInterval(slideTimer);
+      slideTimer = setInterval(() => goToSlide(currentSlide + 1), 5000);
+    }
 
-    if (slides.length > 1) {
-      dots.forEach((dot, i) => dot.addEventListener("click", () => { goToSlide(i); startSlideTimer(); }));
-      startSlideTimer();
-    }
+    if (slides.length > 1) {
+      dots.forEach((dot, i) => dot.addEventListener("click", () => { goToSlide(i); startSlideTimer(); }));
+      startSlideTimer();
+    }
 
-    // アコーディオン開閉
-    document.querySelectorAll(".accordion-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const item = btn.closest(".accordion-item");
-        const icon = btn.querySelector(".accordion-icon");
-        const isOpen = item.classList.toggle("open");
-        btn.setAttribute("aria-expanded", isOpen);
-        icon.textContent = isOpen ? "−" : "+";
-      });
-    });
-  </script>
+    // アコーディオン開閉
+    document.querySelectorAll(".accordion-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const item = btn.closest(".accordion-item");
+        const icon = btn.querySelector(".accordion-icon");
+        const isOpen = item.classList.toggle("open");
+        btn.setAttribute("aria-expanded", isOpen);
+        icon.textContent = isOpen ? "−" : "+";
+      });
+    });
+  </script>
 
 </body>
 </html>
