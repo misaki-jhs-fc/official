@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ミライ・コンパス｜対話型 未来設計・目標シートメーカー</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eef3f9;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --accent-ink: #1d4ed8;
+      --success: #0f766e;
+      --success-soft: #ccfbf1;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      background: var(--surface-soft);
+    }
+
+    button:active {
+      transform: scale(0.99);
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    button.primary:hover {
+      background: var(--accent-ink);
+    }
+
+    button.active-role {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+    }
+
+    .main-grid {
+      max-width: 1320px;
+      margin: 18px auto;
+      padding: 0 16px 32px;
+      display: grid;
+      grid-template-columns: minmax(340px, 1.05fr) minmax(380px, 1.35fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .panel-title {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .role-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .role-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .role-btn {
+      text-align: left;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      line-height: 1.3;
+    }
+
+    .role-btn small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      margin-top: 2px;
+    }
+
+    .role-guide {
+      background: var(--surface-soft);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .chat-log {
+      height: 360px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      background: #fafcff;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      max-width: 88%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      white-space: pre-line;
+    }
+
+    .msg.ai {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .msg-meta {
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      opacity: 0.85;
+    }
+
+    .candidate-box {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip-btn {
+      font-size: 0.78rem;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      border-color: #99f6e4;
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 76px;
+      max-height: 180px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    textarea:focus, input:focus, select:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .composer-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .sheet-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .sheet-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .sheet-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      background: #fcfdff;
+    }
+
+    .sheet-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-card-head input {
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 5px 8px;
+    }
+
+    .sheet-card textarea {
+      min-height: 78px;
+      font-size: 0.86rem;
+      padding: 8px;
+    }
+
+    .remove-btn {
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      color: #b91c1c;
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+
+    .export-box {
+      width: 100%;
+      min-height: 150px;
+      font-size: 0.82rem;
+      background: #f8fafc;
+      margin-top: 10px;
+    }
+
+    .status-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    @media print {
+      header, .chat-column, .sheet-tabs, .header-actions, .add-row-bar, .export-section {
+        display: none !important;
+      }
+      .main-grid {
+        display: block;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      .panel {
+        box-shadow: none;
+        border: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>🧭 ミライ・コンパス（プレ版・単体動作）</h1>
+        <p>中学3年 卒業前キャリア・目標設計サポート｜対話から自分だけのシートを作成</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="sampleBtn">記入例を入れる</button>
+        <button type="button" id="printBtn">印刷 / PDF保存</button>
+        <button type="button" id="resetBtn">初期化</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-grid">
+    <!-- 左：AIメンター「ハル」との対話 -->
+    <section class="panel chat-column" aria-label="AIメンターとの対話">
+      <h2 class="panel-title">
+        <span>💬 AIメンター「ハル」と話す</span>
+        <span style="font-size: 0.78rem; color: var(--muted);">役割を選んで質問・整理</span>
+      </h2>
+
+      <div class="role-bar" id="roleBar"></div>
+      <div class="role-guide" id="roleGuide"></div>
+
+      <div class="chat-log" id="chatLog" aria-live="polite"></div>
+
+      <form id="chatForm">
+        <label for="chatInput">いま思っていること・気になっていること</label>
+        <textarea
+          id="chatInput"
+          placeholder="例：高校では部活と勉強を両立したいけど、スマホの時間を減らせるか不安。将来の仕事もまだはっきりしていない。"
+        ></textarea>
+        <div class="composer-footer">
+          <span>※ 日本語変換の「Enter」では送信されません。<strong>Ctrl + Enter</strong>（Macは <strong>Cmd + Enter</strong>）または送信ボタンで送信します。</span>
+          <button type="submit" class="primary" id="sendBtn">ハルに送る</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 右：オリジナル目標・人生設計シート -->
+    <section class="panel" aria-label="目標・人生設計シート">
+      <h2 class="panel-title">
+        <span>📝 じぶんのシート</span>
+        <span style="font-size: 0.78rem; color: var(--muted);">自動保存されます</span>
+      </h2>
+
+      <div class="sheet-tabs" id="sheetTabs"></div>
+
+      <div class="sheet-meta">
+        <div>
+          <label for="mainTheme">全体のテーマ・核となる目標</label>
+          <input type="text" id="mainTheme" placeholder="例：自分のペースで挑戦し続け、高校生活を充実させる" />
+        </div>
+        <div>
+          <label for="timeHorizon">考える時間軸・ステージ</label>
+          <select id="timeHorizon">
+            <option value="中学卒業〜高校1年">中学卒業〜高校1年</option>
+            <option value="高校3年間">高校3年間</option>
+            <option value="高校卒業後・10年後まで">高校卒業後・10年後まで</option>
+            <option value="オリジナル時間軸">オリジナル時間軸</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid"></div>
+
+      <div class="add-row-bar">
+        <button type="button" id="addCardBtn">＋ 項目カードを追加</button>
+      </div>
+
+      <div class="export-section" style="margin-top: 16px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+          <label for="exportText" style="margin: 0;">提出・振り返り用テキスト（自動生成）</label>
+          <button type="button" id="copyTextBtn">テキストをコピー</button>
+        </div>
+        <textarea id="exportText" class="export-box" readonly></textarea>
+        <div class="status-note" id="statusNote">ブラウザのローカル保存（localStorage）に自動保存しています。</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ROLES = [
+      {
+        id: "deepen",
+        label: "🔍 深掘り質問",
+        hint: "「どうしてそう思ったの？」",
+        desc: "理由や大切にしたい価値観を一緒にたどります。"
+      },
+      {
+        id: "concrete",
+        label: "🎬 具体化",
+        hint: "「例えば、どんな場面？」",
+        desc: "日常の場面や最初の小さな一歩に落とし込みます。"
+      },
+      {
+        id: "broaden",
+        label: "🌈 視野を広げる",
+        hint: "「ほかにも方法はありそう？」",
+        desc: "別の選択肢や工夫できるアイデアを一緒に探します。"
+      },
+      {
+        id: "connect",
+        label: "🔗 つながりを見つける",
+        hint: "「それは高校生活でどう生かせる？」",
+        desc: "今の経験や好きなことを高校生活や将来と結びつけます。"
+      },
+      {
+        id: "convert",
+        label: "🎯 目標への変換",
+        hint: "生徒の言葉を整理して目標候補を提案",
+        desc: "話した内容を、行動しやすい目標文の候補に整えます。"
+      },
+      {
+        id: "organize",
+        label: "📋 シート作成",
+        hint: "対話内容を各種シートに整理",
+        desc: "やり取りのポイントをシートの項目へ反映しやすい形にまとめます。"
+      }
+    ];
+
+    const SHEET_PRESETS = {
+      original: {
+        name: "オリジナルシート",
+        theme: "自分らしく一歩ずつ踏み出す",
+        cards: [
+          { title: "大切にしたいこと", body: "" },
+          { title: "これからやってみたいこと", body: "" },
+          { title: "気をつけたいこと・壁", body: "" },
+          { title: "最初の小さな一歩", body: "" }
+        ]
+      },
+      goal: {
+        name: "目標実現シート",
+        theme: "高校スタートダッシュと自分の成長",
+        cards: [
+          { title: "達成したい目標", body: "" },
+          { title: "必要な力・習慣", body: "" },
+          { title: "今週・来週の行動", body: "" },
+          { title: "振り返りの目安", body: "" }
+        ]
+      },
+      life: {
+        name: "人生設計シート",
+        theme: "中学卒業から描くこれからの暮らしと生き方",
+        cards: [
+          { title: "高校生活で経験したいこと", body: "" },
+          { title: "将来関わりたい仕事・分野", body: "" },
+          { title: "大事にしたい人間関係・居場所", body: "" },
+          { title: "心と体の健康・リズム", body: "" }
+        ]
+      },
+      mandala: {
+        name: "マンダラ発想（4領域）",
+        theme: "中心テーマにつながる4つの柱",
+        cards: [
+          { title: "柱① 学び・力をつける", body: "" },
+          { title: "柱② 挑戦・活動する", body: "" },
+          { title: "柱③ 人とつながる", body: "" },
+          { title: "柱④ 自分を整える", body: "" }
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "mirai_compass_standalone_v1";
+
+    let state = loadState();
+
+    function defaultState() {
+      return {
+        roleId: "deepen",
+        sheetMode: "original",
+        theme: SHEET_PRESETS.original.theme,
+        horizon: "中学卒業〜高校1年",
+        cards: SHEET_PRESETS.original.cards.map((c) => ({ ...c })),
+        messages: [
+          {
+            sender: "ai",
+            roleLabel: "🧭 はじめに",
+            text: "こんにちは！AIメンターのハルだよ。\nいきなり完璧な目標やシートを書かなくて大丈夫。いま気になっていることや、高校・卒業後にちょっと楽しみなこと、不安なことをそのまま話してみてね。\n上の6つのボタンから「どんな聞き方・整理をしてほしいか」も選べるよ！"
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState(),
+          ...parsed,
+          cards: Array.isArray(parsed.cards) && parsed.cards.length ? parsed.cards : defaultState().cards,
+          messages: Array.isArray(parsed.messages) && parsed.messages.length ? parsed.messages : defaultState().messages
+        };
+      } catch (_) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {
+        // 保存領域制限時は無視
+      }
+      renderExportText();
+    }
+
+    function getRoleObj() {
+      return ROLES.find((r) => r.id === state.roleId) || ROLES[0];
+    }
+
+    function buildAiReply(userText, role) {
+      const clean = userText.trim();
+      const shortQuote = clean.length > 28 ? clean.slice(0, 28) + "…" : clean;
+
+      if (role.id === "deepen") {
+        return {
+          text: `「${shortQuote}」と感じているんだね。\nどうしてそう思ったのかな？ きっかけになった出来事や、「ここだけは譲れないな」と思う気持ちがあれば教えてね。`,
+          candidates: [
+            { label: "「大切にしたいこと」へ反映", target: 0, value: clean }
+          ]
+        };
+      }
+
+      if (role.id === "concrete") {
+        return {
+          text: `「${shortQuote}」について、例えばどんな場面を思い浮かべる？\n1日のうち「いつ・どこで・どれくらい」なら無理なくできそうか、具体的なシーンを一緒に描いてみよう。`,
+          candidates: [
+            { label: "「最初の小さな一歩」へ反映", target: state.cards.length - 1, value: `まずは小さく試す：${clean}` }
+          ]
+        };
+      }
+
+      if (role.id === "broaden") {
+        return {
+          text: `「${shortQuote}」以外にも、別のやり方や工夫できるルートがありそうだよ。\nたとえば「一人で進める方法」と「誰かや仕組みを借りる方法」の両方を見ると、どんな選択肢が見えてくるかな？`,
+          candidates: [
+            { label: "「これからやってみたいこと」へ反映", target: Math.min(1, state.cards.length - 1), value: clean }
+          ]
+        };
+      }
+
+      if (role.id === "connect") {
+        return {
+          text: `「${shortQuote}」は、高校生活やこれからの進路とどうつながりそうかな？\n部活・授業・人間関係・生活リズムなど、高校での場面に置き換えるとどんな役に立ちそうか考えてみよう。`,
+          candidates: [
+            { label: "「高校・将来とのつながり」に反映", target: 0, value: clean }
+          ]
+        };
+      }
+
+      if (role.id === "convert") {
+        const goalA = `【行動目標】${clean}に向けて、まずは週に数回できることから取り組む`;
+        const goalB = `【状態目標】${clean}を意識しながら、自分に合ったペースを保つ`;
+        return {
+          text: `話してくれた内容をもとに、目標の候補を2つ作ってみたよ。しっくりくるものがあれば、下のボタンからシートに追加できるよ！`,
+          candidates: [
+            { label: "目標候補①をシートへ追加", target: 0, value: goalA },
+            { label: "目標候補②をシートへ追加", target: Math.min(1, state.cards.length - 1), value: goalB }
+          ]
+        };
+      }
+
+      const targetIndex = findBestCardIndex(clean);
+      const targetCard = state.cards[targetIndex];
+      return {
+        text: `今の対話内容を、現在のシート（${SHEET_PRESETS[state.sheetMode]?.name || "オリジナルシート"}）の「${targetCard ? targetCard.title : "項目"}」に整理しやすい形にしたよ。下のボタンからそのまま反映できるよ！`,
+        candidates: [
+          {
+            label: `「${targetCard ? targetCard.title : "項目"}」に追記する`,
+            target: targetIndex,
+            value: clean,
+            append: true
+          }
+        ]
+      };
+    }
+
+    function findBestCardIndex(text) {
+      if (/一歩|まず|最初|今日|明日|週|習慣|時間|工夫/.test(text)) {
+        return Math.max(0, state.cards.length - 1);
+      }
+      if (/壁|不安|苦手|心配|課題|注意/.test(text) && state.cards.length >= 3) {
+        return 2;
+      }
+      if (/高校|将来|挑戦|やりたい|部活|勉強/.test(text) && state.cards.length >= 2) {
+        return 1;
+      }
+      return 0;
+    }
+
+    function applyCandidateToCard(cardIndex, value, append = false) {
+      if (!state.cards[cardIndex]) return;
+      const current = state.cards[cardIndex].body || "";
+      if (append && current.trim()) {
+        state.cards[cardIndex].body = `${current.trim()}\n・${value}`;
+      } else if (current.trim()) {
+        state.cards[cardIndex].body = `${current.trim()}\n${value}`;
+      } else {
+        state.cards[cardIndex].body = value;
+      }
+      saveState();
+      renderCards();
+      document.getElementById("statusNote").textContent =
+        `「${state.cards[cardIndex].title}」に内容を反映しました。`;
+    }
+
+    function renderRoleBar() {
+      const bar = document.getElementById("roleBar");
+      const guide = document.getElementById("roleGuide");
+      bar.innerHTML = "";
+
+      ROLES.forEach((role) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "role-btn" + (role.id === state.roleId ? " active-role" : "");
+        btn.innerHTML = `${role.label}<small>${role.hint}</small>`;
+        btn.addEventListener("click", () => {
+          state.roleId = role.id;
+          saveState();
+          renderRoleBar();
+        });
+        bar.appendChild(btn);
+      });
+
+      const currentRole = getRoleObj();
+      guide.innerHTML = `<strong>現在のAIの役割：${currentRole.label}</strong>（${currentRole.hint}）<br><span>${currentRole.desc}</span>`;
+    }
+
+    function renderChat() {
+      const log = document.getElementById("chatLog");
+      log.innerHTML = "";
+
+      state.messages.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = `msg ${m.sender}`;
+
+        if (m.sender === "ai") {
+          const meta = document.createElement("div");
+          meta.className = "msg-meta";
+          meta.textContent = `ハル｜${m.roleLabel || ""}`;
+          div.appendChild(meta);
+        }
+
+        const body = document.createElement("div");
+        body.textContent = m.text;
+        div.appendChild(body);
+
+        if (Array.isArray(m.candidates) && m.candidates.length > 0) {
+          const box = document.createElement("div");
+          box.className = "candidate-box";
+          m.candidates.forEach((cand) => {
+            const chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "chip-btn";
+            chip.textContent = `＋ ${cand.label}`;
+            chip.addEventListener("click", () => {
+              applyCandidateToCard(cand.target, cand.value, Boolean(cand.append));
+            });
+            box.appendChild(chip);
+          });
+          div.appendChild(box);
+        }
+
+        log.appendChild(div);
+      });
+
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function renderSheetTabs() {
+      const container = document.getElementById("sheetTabs");
+      container.innerHTML = "";
+
+      Object.entries(SHEET_PRESETS).forEach(([key, preset]) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = preset.name;
+        if (state.sheetMode === key) {
+          btn.className = "active-role";
+        }
+        btn.addEventListener("click", () => {
+          state.sheetMode = key;
+          state.theme = preset.theme;
+          state.cards = preset.cards.map((c) => ({ ...c }));
+          saveState();
+          renderAllSheet();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCards() {
+      const grid = document.getElementById("cardsGrid");
+      grid.innerHTML = "";
+
+      state.cards.forEach((card, idx) => {
+        const wrap = document.createElement("div");
+        wrap.className = "sheet-card";
+
+        const head = document.createElement("div");
+        head.className = "sheet-card-head";
+
+        const titleInput = document.createElement("input");
+        titleInput.type = "text";
+        titleInput.value = card.title;
+        titleInput.setAttribute("aria-label", `項目${idx + 1}のタイトル`);
+        titleInput.addEventListener("input", (e) => {
+          state.cards[idx].title = e.target.value;
+          saveState();
+        });
+
+        const delBtn = document.createElement("button");
+        delBtn.type = "button";
+        delBtn.className = "remove-btn";
+        delBtn.textContent = "削除";
+        delBtn.disabled = state.cards.length <= 1;
+        delBtn.addEventListener("click", () => {
+          if (state.cards.length <= 1) return;
+          state.cards.splice(idx, 1);
+          saveState();
+          renderCards();
+        });
+
+        head.appendChild(titleInput);
+        head.appendChild(delBtn);
+
+        const bodyArea = document.createElement("textarea");
+        bodyArea.value = card.body;
+        bodyArea.placeholder = "ここに考えや目標、行動メモを書きます";
+        bodyArea.setAttribute("aria-label", `${card.title}の内容`);
+        bodyArea.addEventListener("input", (e) => {
+          state.cards[idx].body = e.target.value;
+          saveState();
+        });
+
+        wrap.appendChild(head);
+        wrap.appendChild(bodyArea);
+        grid.appendChild(wrap);
+      });
+    }
+
+    function renderExportText() {
+      const presetName = SHEET_PRESETS[state.sheetMode]?.name || "オリジナルシート";
+      const lines = [
+        `【${presetName}】`,
+        `時間軸：${state.horizon}`,
+        `テーマ・核となる目標：${state.theme || "（未入力）"}`,
+        ""
+      ];
+      state.cards.forEach((c, i) => {
+        lines.push(`${i + 1}. ${c.title || "項目"}`);
+        lines.push(c.body && c.body.trim() ? c.body.trim() : "（未入力）");
+        lines.push("");
+      });
+      document.getElementById("exportText").value = lines.join("\n").trim();
+    }
+
+    function renderAllSheet() {
+      renderSheetTabs();
+      document.getElementById("mainTheme").value = state.theme;
+      document.getElementById("timeHorizon").value = state.horizon;
+      renderCards();
+      renderExportText();
+    }
+
+    function submitMessage() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+
+      const role = getRoleObj();
+      state.messages.push({
+        sender: "user",
+        text
+      });
+
+      const reply = buildAiReply(text, role);
+      state.messages.push({
+        sender: "ai",
+        roleLabel: role.label,
+        text: reply.text,
+        candidates: reply.candidates || []
+      });
+
+      input.value = "";
+      saveState();
+      renderChat();
+    }
+
+    document.getElementById("chatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitMessage();
+    });
+
+    document.getElementById("chatInput").addEventListener("keydown", (e) => {
+      const isComposing = e.isComposing || e.keyCode === 229;
+      if (isComposing) return;
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+        e.preventDefault();
+        submitMessage();
+      }
+    });
+
+    document.getElementById("mainTheme").addEventListener("input", (e) => {
+      state.theme = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("timeHorizon").addEventListener("change", (e) => {
+      state.horizon = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("addCardBtn").addEventListener("click", () => {
+      state.cards.push({
+        title: `新しい項目 ${state.cards.length + 1}`,
+        body: ""
+      });
+      saveState();
+      renderCards();
+    });
+
+    document.getElementById("copyTextBtn").addEventListener("click", async () => {
+      const txt = document.getElementById("exportText").value;
+      try {
+        await navigator.clipboard.writeText(txt);
+        document.getElementById("statusNote").textContent = "提出・振り返り用テキストをクリップボードにコピーしました。";
+      } catch (_) {
+        const area = document.getElementById("exportText");
+        area.select();
+        document.execCommand("copy");
+        document.getElementById("statusNote").textContent = "テキストを選択しました。Ctrl+C（MacはCmd+C）でコピーしてください。";
+      }
+    });
+
+    document.getElementById("sampleBtn").addEventListener("click", () => {
+      state = {
+        roleId: "convert",
+        sheetMode: "goal",
+        theme: "高校スタートダッシュと部活・学習の両立",
+        horizon: "中学卒業〜高校1年",
+        cards: [
+          { title: "達成したい目標", body: "高校1年の定期テストで自分の納得いく順位を取りつつ、部活にも全力で参加する。" },
+          { title: "必要な力・習慣", body: "帰宅後すぐの30分学習と、スマホを寝室に持ち込まないルール。" },
+          { title: "今週・来週の行動", body: "春休みのうちに中学の復習ノートを1冊終わらせる。" },
+          { title: "振り返りの目安", body: "毎週末に日曜日の夜、10分だけその週の振り返りをする。" }
+        ],
+        messages: [
+          {
+            sender: "ai",
+            roleLabel: "🧭 はじめに",
+            text: "こんにちは！AIメンターのハルだよ。高校生活や卒業後のこと、いま気になっていることを話してみてね。"
+          },
+          {
+            sender: "user",
+            text: "高校に入ったら部活も頑張りたいけど、勉強についていけるか不安です。"
+          },
+          {
+            sender: "ai",
+            roleLabel: "🎯 目標への変換",
+            text: "部活も勉強もあきらめたくないという気持ち、すごく伝わってくるよ！今の言葉をもとに目標候補を作ってみたよ。",
+            candidates: [
+              {
+                label: "「達成したい目標」に追記する",
+                target: 0,
+                value: "部活の試合・練習と日々の学習を両立させる",
+                append: true
+              }
+            ]
+          }
+        ]
+      };
+      saveState();
+      renderRoleBar();
+      renderChat();
+      renderAllSheet();
+      document.getElementById("statusNote").textContent = "中学3年生の記入例を読み込みました。";
+    });
+
+    document.getElementById("printBtn").addEventListener("click", () => {
+      window.print();
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("入力した対話とシート内容を初期状態に戻しますか？")) return;
+      state = defaultState();
+      localStorage.removeItem(STORAGE_KEY);
+      renderRoleBar();
+      renderChat();
+      renderAllSheet();
+      document.getElementById("statusNote").textContent = "初期状態に戻しました。";
+    });
+
+    renderRoleBar();
+    renderChat();
+    renderAllSheet();
+  </script>
+</body>
+</html>
